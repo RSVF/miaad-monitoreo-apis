@@ -1,0 +1,16 @@
+20:50:06.315 | INFO    | Flow run 'positive-bear' - Beginning flow run 'positive-bear' for flow 'Monitoreo de APIs'
+20:50:06.318 | INFO    | Flow run 'positive-bear' - View at http://127.0.0.1:4200/runs/flow-run/433b8382-3b72-48f3-8926-f0a132833072
+20:50:06.379 | INFO    | Task run 'cargar-9e8' - Finished in state Completed()
+20:52:57.574 | INFO    | Task run 'sincronizar_airbyte-fe5' - Finished in state Completed()
+20:53:00.975 | INFO    | Task run 'validar_ingesta-3e2' - Finished in state Completed()
+20:53:55.353 | INFO    | Task run 'ejecutar_dbt-e43' - Finished in state Completed()
+23:53:56  Running with dbt=1.10.15
+23:53:56  Registered adapter: duckdb=1.10.0
+23:53:56  Found 8 models, 1 analysis, 33 data tests, 2 sources, 808 macros
+23:53:56
+23:53:56  Concurrency: 2 threads (target='motherduck')
+23:53:56
+23:53:59  Building catalog
+23:53:59  Catalog written to /Users/rodolfovergara/Documents/ChatGPT/Maestría/Integracion de Datos/Proyecto integrador/target/catalog.json
+20:54:00.082 | INFO    | Task run 'documentar-c9b' - Finished in state Completed()
+20:54:00.096 | INFO    | Flow run 'positive-bear' - Finished in state Completed()

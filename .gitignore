@@ -1,0 +1,13 @@
+.venv/
+.env
+data/*.duckdb*
+data/metabase/
+dbt_packages/
+target/
+logs/
+__pycache__/
+.prefect/
+infra/plugins/
+*.log
+data/raw/*.json
+target-local/

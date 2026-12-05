@@ -1,0 +1,90 @@
+{
+  "catalog": {
+    "streams": [
+      {
+        "stream": {
+          "name": "pokeapi_observaciones",
+          "jsonSchema": {
+            "type": "object",
+            "properties": {
+              "record_count": {
+                "airbyte_type": "integer",
+                "type": "number"
+              },
+              "observed_at": {
+                "type": "string"
+              },
+              "endpoint": {
+                "type": "string"
+              },
+              "run_id": {
+                "type": "string"
+              },
+              "payload_bytes": {
+                "airbyte_type": "integer",
+                "type": "number"
+              },
+              "observation_id": {
+                "type": "string"
+              },
+              "http_status": {
+                "airbyte_type": "integer",
+                "type": "number"
+              },
+              "valid_json": {
+                "type": "boolean"
+              },
+              "latency_ms": {
+                "type": "number"
+              }
+            }
+          },
+          "supportedSyncModes": [
+            "full_refresh",
+            "incremental"
+          ],
+          "sourceDefinedCursor": false,
+          "defaultCursorField": [],
+          "sourceDefinedPrimaryKey": [
+            [
+              "observation_id"
+            ]
+          ],
+          "namespace": "monitoreo",
+          "isResumable": true
+        },
+        "config": {
+          "syncMode": "full_refresh",
+          "destinationSyncMode": "overwrite",
+          "cursorField": [],
+          "primaryKey": [
+            [
+              "observation_id"
+            ]
+          ],
+          "aliasName": "pokeapi_observaciones",
+          "selected": true,
+          "suggested": true,
+          "selectedFields": [],
+          "hashedFields": [],
+          "mappers": []
+        }
+      }
+    ]
+  },
+  "jobInfo": {
+    "id": "16e091db-c94a-4e4f-a40e-4a227aa591a4",
+    "configType": "discover_schema",
+    "createdAt": 0,
+    "endedAt": 0,
+    "succeeded": true,
+    "configId": "NoConfiguration",
+    "connectorConfigurationUpdated": false,
+    "logType": "formatted",
+    "logs": {
+      "events": [],
+      "logLines": []
+    }
+  },
+  "catalogId": "ac640a83-817b-4ae5-a9db-a3ea0d742e22"
+}

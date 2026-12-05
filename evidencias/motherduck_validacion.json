@@ -1,0 +1,47 @@
+{
+  "base": "monitoreo_apis",
+  "conteos_raw": [
+    [
+      "PokeAPI",
+      8
+    ],
+    [
+      "GitHub",
+      8
+    ]
+  ],
+  "muestra_pokeapi": [
+    [
+      "1008522f-3312-4090-9a70-97d70b123a71",
+      200,
+      63.85
+    ],
+    [
+      "1344d099-b674-45c8-8967-2faf35512106",
+      200,
+      60.396
+    ],
+    [
+      "2256eea5-3d7e-4bed-ae9f-fbb5b51a0899",
+      200,
+      63.121
+    ]
+  ],
+  "star_igual_obt": true,
+  "resultados_analiticos": [
+    [
+      "GitHub",
+      8,
+      287.56,
+      119300,
+      24
+    ],
+    [
+      "PokeAPI",
+      8,
+      106.93,
+      1382716,
+      26
+    ]
+  ]
+}

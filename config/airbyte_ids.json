@@ -1,0 +1,12 @@
+{
+  "workspace_id": "8b97af11-a737-4147-80ed-192cdbac4386",
+  "source_ids": {
+    "pokeapi": "1ae4e871-0915-43a2-ba24-db4424d2c50b",
+    "github": "dae206ff-82c4-4e2d-b01b-38ec512044f5"
+  },
+  "destination_id": "57625eec-44dc-4a06-a628-95f8f28cd29a",
+  "connection_ids": [
+    "04e156ab-f7b2-427d-9482-bbca06abc49a",
+    "3e63fed7-707c-43b3-967c-45fb21b379c7"
+  ]
+}

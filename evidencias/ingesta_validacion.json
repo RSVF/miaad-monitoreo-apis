@@ -1,0 +1,14 @@
+[
+  {
+    "tabla": "pokeapi_observaciones",
+    "mysql": 8,
+    "motherduck": 8,
+    "ids_coinciden": true
+  },
+  {
+    "tabla": "github_observaciones",
+    "mysql": 8,
+    "motherduck": 8,
+    "ids_coinciden": true
+  }
+]

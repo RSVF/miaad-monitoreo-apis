@@ -1,0 +1,5 @@
+digraph Modelo {
+ graph [rankdir=LR, bgcolor="white", dpi=170];
+ node [shape=record, style="rounded,filled", fillcolor="#edf4f1", color="#34495e", fontname="Arial", fontsize=12];
+ obt [label="obt_consultas — una fila por solicitud HTTP|PK observation_id; run_id\lsource_key; endpoint_key; date_key\lsource_code; source_name; endpoint\lcalendar_date; observed_at (UTC)\lhttp_status; succeeded; valid_json\llatency_ms; payload_bytes; record_count\l"];
+}

@@ -1,0 +1,14 @@
+{
+  "database_id": 2,
+  "collection_id": 5,
+  "dashboard_id": 2,
+  "card_ids": [
+    38,
+    39,
+    40,
+    41,
+    42,
+    43
+  ],
+  "url": "http://localhost:3000/dashboard/2"
+}

@@ -1,0 +1,143 @@
+[
+  {
+    "card_id": 38,
+    "estado": "completed",
+    "filas": [
+      [
+        16
+      ]
+    ]
+  },
+  {
+    "card_id": 39,
+    "estado": "completed",
+    "filas": [
+      [
+        100.0
+      ]
+    ]
+  },
+  {
+    "card_id": 40,
+    "estado": "completed",
+    "filas": [
+      [
+        581.18
+      ]
+    ]
+  },
+  {
+    "card_id": 41,
+    "estado": "completed",
+    "filas": [
+      [
+        "GitHub",
+        287.56
+      ],
+      [
+        "PokeAPI",
+        106.93
+      ]
+    ]
+  },
+  {
+    "card_id": 42,
+    "estado": "completed",
+    "filas": [
+      [
+        "GitHub",
+        116.5
+      ],
+      [
+        "PokeAPI",
+        1350.31
+      ]
+    ]
+  },
+  {
+    "card_id": 43,
+    "estado": "completed",
+    "filas": [
+      [
+        "GitHub",
+        "https://api.github.com/repos/PokeAPI/pokeapi",
+        2,
+        189.18,
+        200,
+        200
+      ],
+      [
+        "GitHub",
+        "https://api.github.com/repos/airbytehq/airbyte",
+        2,
+        276.68,
+        200,
+        200
+      ],
+      [
+        "GitHub",
+        "https://api.github.com/repos/airbytehq/airbyte/commits?per_page=5",
+        2,
+        238.98,
+        200,
+        200
+      ],
+      [
+        "GitHub",
+        "https://api.github.com/repos/airbytehq/airbyte/issues?per_page=5&state=open",
+        2,
+        445.41,
+        200,
+        200
+      ],
+      [
+        "PokeAPI",
+        "https://pokeapi.co/api/v2/pokemon/bulbasaur",
+        2,
+        59.32,
+        200,
+        200
+      ],
+      [
+        "PokeAPI",
+        "https://pokeapi.co/api/v2/pokemon/pikachu",
+        2,
+        63.49,
+        200,
+        200
+      ],
+      [
+        "PokeAPI",
+        "https://pokeapi.co/api/v2/pokemon?limit=10&offset=0",
+        2,
+        247.52,
+        200,
+        200
+      ],
+      [
+        "PokeAPI",
+        "https://pokeapi.co/api/v2/type/electric",
+        2,
+        57.41,
+        200,
+        200
+      ]
+    ]
+  },
+  {
+    "filtros": "PokeAPI y 2026-12-05",
+    "filas": [
+      [
+        8
+      ]
+    ]
+  },
+  {
+    "filtro_fecha_sin_datos": "2099-01-01",
+    "filas": [
+      [
+        0
+      ]
+    ]
+  }
+]

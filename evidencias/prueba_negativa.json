@@ -1,0 +1,20 @@
+{
+  "escenarios": [
+    {
+      "escenario": "respuesta_invalida",
+      "deteccion_correcta": true,
+      "tests_fallidos_esperados": [
+        "test.monitoreo_apis.dbt_expectations_expect_column_values_to_be_between_obt_consultas_latency_ms__0.eabb8619cc",
+        "test.monitoreo_apis.respuesta_exitosa_con_datos"
+      ]
+    },
+    {
+      "escenario": "fuente_vacia",
+      "deteccion_correcta": true,
+      "tests_fallidos_esperados": [
+        "test.monitoreo_apis.dbt_expectations_expect_table_row_count_to_be_between_stg_pokeapi_1.87f13a7098"
+      ]
+    }
+  ],
+  "base_original_modificada": false
+}

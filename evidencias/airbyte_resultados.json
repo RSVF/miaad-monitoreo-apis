@@ -1,0 +1,20 @@
+[
+  {
+    "jobId": 4,
+    "connectionId": "04e156ab-f7b2-427d-9482-bbca06abc49a",
+    "status": "succeeded",
+    "rowsSynced": 8,
+    "bytesSynced": 2454,
+    "startTime": "2026-12-05T23:50:06Z",
+    "lastUpdatedAt": "2026-12-05T23:51:31Z"
+  },
+  {
+    "jobId": 5,
+    "connectionId": "3e63fed7-707c-43b3-967c-45fb21b379c7",
+    "status": "succeeded",
+    "rowsSynced": 8,
+    "bytesSynced": 2563,
+    "startTime": "2026-12-05T23:51:32Z",
+    "lastUpdatedAt": "2026-12-05T23:52:55Z"
+  }
+]

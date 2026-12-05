@@ -1,0 +1,15 @@
+19:40:46.322 | INFO    | Flow run 'formidable-caracal' - Beginning flow run 'formidable-caracal' for flow 'Monitoreo de APIs'
+19:40:46.325 | INFO    | Flow run 'formidable-caracal' - View at http://127.0.0.1:4200/runs/flow-run/80e0b253-5465-49db-b8dc-ec53a86f9e5e
+19:40:46.372 | INFO    | Task run 'cargar-771' - Task run failed with exception: IOException('IO Error: Could not set lock on file "/Users/rodolfovergara/Documents/ChatGPT/Maestría/Integracion de Datos/Proyecto integrador/data/monitoreo.duckdb": Conflicting lock is held in /Users/rodolfovergara/.local/share/uv/python/cpython-3.12.13-macos-aarch64-none/bin/python3.12 (PID 57078) by user rodolfovergara. However, you would be able to open this database in read-only mode, e.g. by using the -readonly parameter in the CLI. See also https://duckdb.org/docs/current/connect/concurrency') - Retry 1/2 will start 5 second(s) from now
+19:40:51.428 | INFO    | Task run 'cargar-771' - Finished in state Completed()
+19:40:54.382 | INFO    | Task run 'ejecutar_dbt-9ad' - Finished in state Completed()
+22:40:55  Running with dbt=1.10.15
+22:40:55  Registered adapter: duckdb=1.10.0
+22:40:55  Found 8 models, 1 analysis, 31 data tests, 2 sources, 808 macros
+22:40:55
+22:40:55  Concurrency: 2 threads (target='local')
+22:40:55
+22:40:55  Building catalog
+22:40:55  Catalog written to /Users/rodolfovergara/Documents/ChatGPT/Maestría/Integracion de Datos/Proyecto integrador/target/catalog.json
+19:40:55.915 | INFO    | Task run 'documentar-90b' - Finished in state Completed()
+19:40:55.927 | INFO    | Flow run 'formidable-caracal' - Finished in state Completed()

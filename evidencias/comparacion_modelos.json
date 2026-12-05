@@ -1,0 +1,26 @@
+{
+  "columnas": [
+    "fuente",
+    "consultas",
+    "latencia_media_ms",
+    "bytes",
+    "registros_observados"
+  ],
+  "filas": [
+    [
+      "GitHub",
+      8,
+      287.56,
+      119300,
+      24
+    ],
+    [
+      "PokeAPI",
+      8,
+      106.93,
+      1382716,
+      26
+    ]
+  ],
+  "star_igual_obt": true
+}

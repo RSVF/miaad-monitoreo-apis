@@ -1,0 +1,34 @@
+[
+  {
+    "id": "433b8382-3b72-48f3-8926-f0a132833072",
+    "name": "positive-bear",
+    "state_type": "COMPLETED",
+    "start_time": "2026-12-05T23:50:06.302297Z",
+    "end_time": "2026-12-05T23:54:00.088719Z",
+    "modo": "motherduck"
+  },
+  {
+    "id": "9b6eac55-ba11-4b45-bc78-76b05e13afdb",
+    "name": "teal-heron",
+    "state_type": "COMPLETED",
+    "start_time": "2026-12-05T23:32:20.602780Z",
+    "end_time": "2026-12-05T23:42:21.750094Z",
+    "modo": "motherduck"
+  },
+  {
+    "id": "4babe1ce-b764-4912-bbd2-1d47f137cd69",
+    "name": "venomous-ocelot",
+    "state_type": "FAILED",
+    "start_time": "2026-12-05T23:02:30.190374Z",
+    "end_time": "2026-12-05T23:20:11.843709Z",
+    "modo": "motherduck"
+  },
+  {
+    "id": "80e0b253-5465-49db-b8dc-ec53a86f9e5e",
+    "name": "formidable-caracal",
+    "state_type": "COMPLETED",
+    "start_time": "2026-12-05T22:40:46.302782Z",
+    "end_time": "2026-12-05T22:40:55.920925Z",
+    "modo": "local"
+  }
+]

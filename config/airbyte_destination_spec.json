@@ -1,0 +1,62 @@
+{
+  "destinationDefinitionId": "042ee9b5-eb98-4e99-a4e5-3f0d573bee66",
+  "jobInfo": {
+    "id": "a796435b-c75c-4507-a855-d32bbc02d663",
+    "configType": "get_spec",
+    "createdAt": 1796511179721,
+    "endedAt": 1796511179721,
+    "succeeded": true,
+    "configId": "Optional.empty",
+    "connectorConfigurationUpdated": false,
+    "logType": "formatted",
+    "logs": {
+      "events": [],
+      "logLines": []
+    }
+  },
+  "documentationUrl": "https://docs.airbyte.io/integrations/destinations/motherduck",
+  "connectionSpecification": {
+    "type": "object",
+    "title": "Destination MotherDuck",
+    "$schema": "http://json-schema.org/draft-07/schema#",
+    "required": [
+      "motherduck_api_key"
+    ],
+    "properties": {
+      "schema": {
+        "type": "string",
+        "title": "Schema Name",
+        "examples": [
+          "main",
+          "airbyte_raw",
+          "my_schema"
+        ],
+        "description": "Database schema name, defaults to 'main' if not specified."
+      },
+      "destination_path": {
+        "type": "string",
+        "title": "Destination DB",
+        "default": "md:",
+        "examples": [
+          "/local/destination.duckdb",
+          "md:",
+          "md:data_db",
+          "md:my_db"
+        ],
+        "description": "Path to a .duckdb file or 'md:<DATABASE_NAME>' to connect to a MotherDuck database. If 'md:' is specified without a database name, the default MotherDuck database name ('my_db') will be used."
+      },
+      "motherduck_api_key": {
+        "type": "string",
+        "title": "MotherDuck Access Token",
+        "description": "API access token to use for authentication to a MotherDuck database.",
+        "airbyte_secret": true
+      }
+    },
+    "additionalProperties": true
+  },
+  "supportedDestinationSyncModes": [
+    "overwrite",
+    "append",
+    "append_dedup"
+  ]
+}

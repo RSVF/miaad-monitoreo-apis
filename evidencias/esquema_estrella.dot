@@ -1,0 +1,13 @@
+digraph Modelo {
+ graph [rankdir=TB, bgcolor="white", nodesep=.5, ranksep=.4, dpi=170];
+ node [shape=record, style="rounded,filled", fillcolor="#f2f5f8", color="#34495e", fontname="Arial", fontsize=11];
+ edge [color="#526575", fontname="Arial", fontsize=10];
+ fuente [label="dim_fuente|PK source_key\lsource_code\lsource_name\l"];
+ fecha [label="dim_fecha|PK date_key\lcalendar_date\lcalendar_year, month, day\l"];
+ endpoint [label="dim_endpoint|PK endpoint_key\lsource_key (atributo)\lendpoint\l"];
+ hecho [fillcolor="#dcebf4",label="fct_consulta|PK observation_id\lrun_id, observed_at\lFK source_key, endpoint_key, date_key\lhttp_status, succeeded, valid_json\llatency_ms, payload_bytes, record_count\l"];
+ {rank=same;fuente;fecha;endpoint;}
+ fuente -> hecho [label="1 : N"];
+ fecha -> hecho [label="1 : N"];
+ endpoint -> hecho [label="1 : N"];
+}

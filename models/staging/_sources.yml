@@ -1,0 +1,14 @@
+version: 2
+sources:
+  - name: pokeapi
+    schema: raw
+    description: Observaciones HTTP de PokeAPI. Carga directa en local; MySQL y Airbyte en el destino MotherDuck.
+    tables:
+      - name: pokeapi_observaciones
+        description: Una fila por consulta a PokeAPI, identificada por observation_id.
+  - name: github
+    schema: raw
+    description: Observaciones HTTP de recursos públicos de GitHub, sin credenciales.
+    tables:
+      - name: github_observaciones
+        description: Una fila por consulta a GitHub, identificada por observation_id.

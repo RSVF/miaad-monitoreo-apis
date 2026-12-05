@@ -1,0 +1,251 @@
+version: 2
+models:
+- name: stg_pokeapi
+  description: Tipos y nombres normalizados de las observaciones de PokeAPI.
+  columns:
+  - name: observation_id
+    description: 'UUID de la solicitud HTTP. Grano: una fila por solicitud y ejecución.'
+    data_tests:
+    - unique
+    - not_null
+  - name: run_id
+    description: UUID del lote de extracción; permite separar mediciones repetidas.
+  - name: source_code
+    description: 'Código estable de la API: pokeapi o github.'
+  - name: endpoint
+    description: URL pública consultada, incluidos sus parámetros de paginación.
+  - name: observed_at
+    description: Instante UTC de inicio de la solicitud, con zona horaria.
+  - name: http_status
+    description: Código de estado HTTP devuelto por el servidor.
+  - name: latency_ms
+    description: Tiempo observado por el cliente hasta descargar el cuerpo, en milisegundos.
+  - name: payload_bytes
+    description: Longitud del cuerpo descomprimido recibido; no mide bytes en la red.
+  - name: record_count
+    description: Elementos de una lista o results; para un objeto de detalle vale
+      uno. No se suman como entidades únicas.
+  - name: valid_json
+    description: Indica si el cuerpo se pudo interpretar como JSON.
+  data_tests:
+  - dbt_expectations.expect_table_row_count_to_be_between:
+      arguments:
+        min_value: 1
+- name: stg_github
+  description: Tipos y nombres normalizados de las observaciones de GitHub.
+  columns:
+  - name: observation_id
+    description: 'UUID de la solicitud HTTP. Grano: una fila por solicitud y ejecución.'
+    data_tests:
+    - unique
+    - not_null
+  - name: run_id
+    description: UUID del lote de extracción; permite separar mediciones repetidas.
+  - name: source_code
+    description: 'Código estable de la API: pokeapi o github.'
+  - name: endpoint
+    description: URL pública consultada, incluidos sus parámetros de paginación.
+  - name: observed_at
+    description: Instante UTC de inicio de la solicitud, con zona horaria.
+  - name: http_status
+    description: Código de estado HTTP devuelto por el servidor.
+  - name: latency_ms
+    description: Tiempo observado por el cliente hasta descargar el cuerpo, en milisegundos.
+  - name: payload_bytes
+    description: Longitud del cuerpo descomprimido recibido; no mide bytes en la red.
+  - name: record_count
+    description: Elementos de una lista o results; para un objeto de detalle vale
+      uno. No se suman como entidades únicas.
+  - name: valid_json
+    description: Indica si el cuerpo se pudo interpretar como JSON.
+  data_tests:
+  - dbt_expectations.expect_table_row_count_to_be_between:
+      arguments:
+        min_value: 1
+- name: int_observaciones
+  description: Unión de telemetría de ambas APIs, deduplicación por solicitud y claves
+    compartidas.
+  columns:
+  - name: observation_id
+    description: 'UUID de la solicitud HTTP. Grano: una fila por solicitud y ejecución.'
+    data_tests:
+    - unique
+    - not_null
+  - name: run_id
+    description: UUID del lote de extracción; permite separar mediciones repetidas.
+  - name: source_code
+    description: 'Código estable de la API: pokeapi o github.'
+  - name: endpoint
+    description: URL pública consultada, incluidos sus parámetros de paginación.
+  - name: observed_at
+    description: Instante UTC de inicio de la solicitud, con zona horaria.
+  - name: http_status
+    description: Código de estado HTTP devuelto por el servidor.
+  - name: latency_ms
+    description: Tiempo observado por el cliente hasta descargar el cuerpo, en milisegundos.
+  - name: payload_bytes
+    description: Longitud del cuerpo descomprimido recibido; no mide bytes en la red.
+  - name: record_count
+    description: Elementos de una lista o results; para un objeto de detalle vale
+      uno. No se suman como entidades únicas.
+  - name: valid_json
+    description: Indica si el cuerpo se pudo interpretar como JSON.
+  - name: source_key
+    description: MD5 del código de fuente, clave sustituta determinista.
+  - name: endpoint_key
+    description: MD5 de fuente y URL; distingue los parámetros de consulta.
+  - name: date_key
+    description: Fecha UTC codificada como entero AAAAMMDD.
+  - name: succeeded
+    description: Verdadero únicamente para códigos HTTP 200–299.
+- name: dim_fuente
+  description: Dimensión de APIs observadas, una fila por source_key.
+  columns:
+  - name: source_key
+    description: MD5 del código de fuente, clave sustituta determinista.
+    data_tests:
+    - unique
+    - not_null
+  - name: source_code
+    description: 'Código estable de la API: pokeapi o github.'
+  - name: source_name
+    description: Nombre legible de la API.
+- name: dim_endpoint
+  description: Dimensión de URLs observadas, una fila por endpoint_key.
+  columns:
+  - name: endpoint_key
+    description: MD5 de fuente y URL; distingue los parámetros de consulta.
+    data_tests:
+    - unique
+    - not_null
+  - name: source_key
+    description: MD5 del código de fuente, clave sustituta determinista.
+  - name: endpoint
+    description: URL pública consultada, incluidos sus parámetros de paginación.
+- name: dim_fecha
+  description: Dimensión de fechas UTC de observación.
+  columns:
+  - name: date_key
+    description: Fecha UTC codificada como entero AAAAMMDD.
+    data_tests:
+    - unique
+    - not_null
+  - name: calendar_date
+    description: Fecha calendario de la medición en UTC.
+  - name: calendar_year
+    description: Año calendario UTC.
+  - name: calendar_month
+    description: Mes UTC de 1 a 12.
+  - name: calendar_day
+    description: Día UTC del mes.
+- name: fct_consulta
+  description: Hecho al grano de una solicitud HTTP. Claves a fuente, endpoint y fecha.
+  columns:
+  - name: observation_id
+    description: 'UUID de la solicitud HTTP. Grano: una fila por solicitud y ejecución.'
+    data_tests:
+    - unique
+    - not_null
+  - name: run_id
+    description: UUID del lote de extracción; permite separar mediciones repetidas.
+  - name: source_key
+    description: MD5 del código de fuente, clave sustituta determinista.
+    data_tests:
+    - not_null
+    - relationships:
+        arguments:
+          to: ref('dim_fuente')
+          field: source_key
+  - name: endpoint_key
+    description: MD5 de fuente y URL; distingue los parámetros de consulta.
+    data_tests:
+    - not_null
+    - relationships:
+        arguments:
+          to: ref('dim_endpoint')
+          field: endpoint_key
+  - name: date_key
+    description: Fecha UTC codificada como entero AAAAMMDD.
+    data_tests:
+    - not_null
+    - relationships:
+        arguments:
+          to: ref('dim_fecha')
+          field: date_key
+  - name: observed_at
+    description: Instante UTC de inicio de la solicitud, con zona horaria.
+  - name: http_status
+    description: Código de estado HTTP devuelto por el servidor.
+  - name: latency_ms
+    description: Tiempo observado por el cliente hasta descargar el cuerpo, en milisegundos.
+  - name: payload_bytes
+    description: Longitud del cuerpo descomprimido recibido; no mide bytes en la red.
+  - name: record_count
+    description: Elementos de una lista o results; para un objeto de detalle vale
+      uno. No se suman como entidades únicas.
+  - name: valid_json
+    description: Indica si el cuerpo se pudo interpretar como JSON.
+  - name: succeeded
+    description: Verdadero únicamente para códigos HTTP 200–299.
+- name: obt_consultas
+  description: Mart desnormalizado de solicitudes. Alternativa al esquema estrella,
+    mismo grano y mismas medidas.
+  columns:
+  - name: observation_id
+    description: 'UUID de la solicitud HTTP. Grano: una fila por solicitud y ejecución.'
+    data_tests:
+    - unique
+    - not_null
+  - name: run_id
+    description: UUID del lote de extracción; permite separar mediciones repetidas.
+  - name: source_key
+    description: MD5 del código de fuente, clave sustituta determinista.
+  - name: endpoint_key
+    description: MD5 de fuente y URL; distingue los parámetros de consulta.
+  - name: date_key
+    description: Fecha UTC codificada como entero AAAAMMDD.
+  - name: source_code
+    description: 'Código estable de la API: pokeapi o github.'
+    data_tests:
+    - accepted_values:
+        arguments:
+          values:
+          - pokeapi
+          - github
+  - name: source_name
+    description: Nombre legible de la API.
+  - name: endpoint
+    description: URL pública consultada, incluidos sus parámetros de paginación.
+  - name: calendar_date
+    description: Fecha calendario de la medición en UTC.
+  - name: observed_at
+    description: Instante UTC de inicio de la solicitud, con zona horaria.
+  - name: http_status
+    description: Código de estado HTTP devuelto por el servidor.
+    data_tests:
+    - not_null
+    - dbt_expectations.expect_column_values_to_be_between:
+        arguments:
+          min_value: 100
+          max_value: 599
+  - name: latency_ms
+    description: Tiempo observado por el cliente hasta descargar el cuerpo, en milisegundos.
+    data_tests:
+    - not_null
+    - dbt_expectations.expect_column_values_to_be_between:
+        arguments:
+          min_value: 0
+  - name: payload_bytes
+    description: Longitud del cuerpo descomprimido recibido; no mide bytes en la red.
+    data_tests:
+    - not_null
+    - dbt_expectations.expect_column_values_to_be_between:
+        arguments:
+          min_value: 0
+  - name: record_count
+    description: Elementos de una lista o results; para un objeto de detalle vale
+      uno. No se suman como entidades únicas.
+  - name: valid_json
+    description: Indica si el cuerpo se pudo interpretar como JSON.
+  - name: succeeded
+    description: Verdadero únicamente para códigos HTTP 200–299.
